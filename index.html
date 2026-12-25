@@ -1,0 +1,488 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Blush Budget | Expense Tracker</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <div class="app-layout">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="brand">
+                <div class="brand-icon">🌸</div>
+                <h2>Blush Budget</h2>
+            </div>
+
+            <p class="sidebar-label">MENU</p>
+
+            <nav class="sidebar-nav">
+
+                <a href="#dashboard" class="nav-link active">
+                    <span>🏠</span>
+                    Dashboard
+                </a>
+
+                <a href="#transactions" class="nav-link">
+                    <span>💳</span>
+                    Transactions
+                </a>
+
+                <a href="#budget" class="nav-link">
+                    <span>🌷</span>
+                    Monthly Budget
+                </a>
+
+                <a href="#savings" class="nav-link">
+                    <span>💰</span>
+                    Savings Goals
+                </a>
+
+                <a href="#analytics" class="nav-link">
+                    <span>📊</span>
+                    Analytics
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-note">
+                    <span>✨</span>
+                    <h4>Little reminder</h4>
+                    <p>Small savings today create beautiful tomorrows.</p>
+                </div>
+
+                <p class="sidebar-footer">Made with 💗 for your finances</p>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- HEADER -->
+            <header class="header">
+
+                <div>
+                    <p class="welcome-text">YOUR PERSONAL FINANCE SPACE</p>
+                    <h1>Good morning, Beautiful! 🌸</h1>
+                    <p class="header-subtitle">
+                        Let's make your money work for you.
+                    </p>
+                </div>
+
+                <div class="header-date">
+                    <span>📅</span>
+                    <span id="current-date">Today</span>
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+            <section id="dashboard">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Your Overview</h2>
+                        <p>Here's what's happening with your money.</p>
+                    </div>
+                </div>
+
+
+                <!-- SUMMARY CARDS -->
+                <div class="summary">
+
+                    <div class="card balance-card">
+                        <div class="card-top">
+                            <span>Total Balance</span>
+                            <span class="card-icon">💎</span>
+                        </div>
+
+                        <h2>₹0</h2>
+
+                        <p>Your available balance</p>
+                    </div>
+
+
+                    <div class="card income-card">
+                        <div class="card-top">
+                            <span>Total Income</span>
+                            <span class="card-icon">🌿</span>
+                        </div>
+
+                        <h2>₹0</h2>
+
+                        <p>Money coming in</p>
+                    </div>
+
+
+                    <div class="card expense-card">
+                        <div class="card-top">
+                            <span>Total Expenses</span>
+                            <span class="card-icon">🛍️</span>
+                        </div>
+
+                        <h2>₹0</h2>
+
+                        <p>Money going out</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- BUDGET AND SAVINGS -->
+            <section class="middle-grid">
+
+
+                <!-- MONTHLY BUDGET -->
+                <div class="panel" id="budget">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Monthly Budget 🌷</h3>
+                            <p>Keep your spending on track</p>
+                        </div>
+                    </div>
+
+
+                    <div class="budget-details">
+
+                        <div>
+                            <span class="budget-label">Monthly limit</span>
+                            <h2 id="budget-limit">₹0</h2>
+                        </div>
+
+                        <div class="budget-spent-box">
+                            <span class="budget-label">Spent this month</span>
+                            <h2 id="budget-spent">₹0</h2>
+                        </div>
+
+                    </div>
+
+
+                    <div class="progress-track">
+                        <div
+                            class="progress-fill"
+                            id="budget-progress"
+                        ></div>
+                    </div>
+
+
+                    <div class="budget-footer">
+                        <span id="budget-remaining">
+                            Set your monthly budget
+                        </span>
+
+                        <span id="budget-percentage">0%</span>
+                    </div>
+
+
+                    <!-- BUDGET FORM -->
+                    <form id="budget-form" class="budget-form">
+
+                        <label for="budget-input">
+                            Set your monthly budget
+                        </label>
+
+                        <div class="budget-input-row">
+
+                            <input
+                                type="number"
+                                id="budget-input"
+                                placeholder="Enter amount (₹)"
+                                min="1"
+                                step="1"
+                                required
+                            >
+
+                            <button type="submit">
+                                Save
+                            </button>
+
+                        </div>
+
+                    </form>
+
+
+                    <p id="budget-message" class="budget-message">
+                        Your budget journey starts here! ✨
+                    </p>
+
+                </div>
+
+
+
+                <!-- SAVINGS GOAL -->
+                <div class="panel" id="savings">
+
+                    <div class="panel-heading">
+                        <div>
+                            <h3>Savings Goal 💗</h3>
+                            <p>A little progress every day</p>
+                        </div>
+                    </div>
+
+
+                    <div class="savings-content">
+
+                        <div class="savings-icon">
+                            🎀
+                        </div>
+
+                        <h2>Dream Big, Save Small!</h2>
+
+                        <p>
+                            Start building your savings journey.
+                            Your future self will thank you.
+                        </p>
+
+                        <div class="progress-track">
+                            <div class="progress-fill savings-progress"></div>
+                        </div>
+
+                        <span class="savings-caption">
+                            Your savings journey starts here ✨
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ADD TRANSACTION -->
+            <section class="add-transaction panel" id="add-transaction">
+
+                <div class="panel-heading">
+                    <div>
+                        <h3>Add New Transaction ✨</h3>
+                        <p>Keep track of every little expense.</p>
+                    </div>
+                </div>
+
+
+                <form id="expense-form">
+
+                    <div class="form-grid">
+
+
+                        <!-- TRANSACTION TYPE -->
+                        <div class="form-group">
+
+                            <label for="type">
+                                Transaction Type
+                            </label>
+
+                            <select id="type" required>
+
+                                <option value="expense">
+                                    Expense
+                                </option>
+
+                                <option value="income">
+                                    Income
+                                </option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- AMOUNT -->
+                        <div class="form-group">
+
+                            <label for="amount">
+                                Amount (₹)
+                            </label>
+
+                            <input
+                                type="number"
+                                id="amount"
+                                placeholder="Enter amount"
+                                min="0.01"
+                                step="0.01"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- CATEGORY -->
+                        <div class="form-group">
+
+                            <label for="category">
+                                Category
+                            </label>
+
+                            <select id="category" required>
+
+                                <option value="">Select category</option>
+
+                                <option value="Food">Food</option>
+
+                                <option value="Shopping">Shopping</option>
+
+                                <option value="Transport">Transport</option>
+
+                                <option value="Education">Education</option>
+
+                                <option value="Entertainment">Entertainment</option>
+
+                                <option value="Health">Health</option>
+
+                                <option value="Bills">Bills</option>
+
+                                <option value="Salary">Salary</option>
+
+                                <option value="Freelance">Freelance</option>
+
+                                <option value="Other">Other</option>
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- DATE -->
+                        <div class="form-group">
+
+                            <label for="date">
+                                Date
+                            </label>
+
+                            <input
+                                type="date"
+                                id="date"
+                                required
+                            >
+
+                        </div>
+
+
+                        <!-- DESCRIPTION -->
+                        <div class="form-group full-width">
+
+                            <label for="description">
+                                Description
+                            </label>
+
+                            <input
+                                type="text"
+                                id="description"
+                                placeholder="What was this transaction for?"
+                            >
+
+                        </div>
+
+
+                    </div>
+
+
+                    <button type="submit" class="add-button">
+                        + Add Transaction
+                    </button>
+
+                </form>
+
+            </section>
+
+
+
+            <!-- RECENT TRANSACTIONS -->
+            <section class="transactions panel" id="transactions">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Recent Transactions 💌</h3>
+                        <p>Your latest money activities.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="transaction-list">
+
+                    <!-- JavaScript will display transactions here -->
+
+                </div>
+
+            </section>
+
+
+
+            <!-- ANALYTICS -->
+            <section class="analytics panel" id="analytics">
+
+                <div class="panel-heading">
+
+                    <div>
+                        <h3>Spending Analytics 📊</h3>
+                        <p>Understand where your money goes.</p>
+                    </div>
+
+                </div>
+
+
+                <div class="analytics-placeholder">
+
+                    <div class="analytics-icon">
+                        📈
+                    </div>
+
+                    <h3>Your financial story starts here!</h3>
+
+                    <p>
+                        Add transactions to explore your spending habits.
+                    </p>
+
+                </div>
+
+            </section>
+
+
+
+            <!-- FOOTER -->
+            <footer class="footer">
+
+                <p>
+                    Made with 💗 and a little bit of code.
+                </p>
+
+                <span>Blush Budget © 2026</span>
+
+            </footer>
+
+
+        </main>
+
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
